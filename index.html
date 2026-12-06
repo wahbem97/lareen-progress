@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة متابعة إنجازات التأسيس — براند لارين (Lareen)</title>
+    <!-- تحميل خط Cairo و Amiri من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        lareen: {
+                            bg: '#F2F6FA',         // خلفية زرقاء ضبابية هادئة
+                            card: '#FFFFFF',       // بطاقات بيضاء نقية
+                            text: '#1E293B',       // كحلي داكن للنصوص (Slate 800)
+                            muted: '#64748B',      // أزرق رمادي هادئ
+                            border: '#DCE6F2',     // حدود زرقاء ناعمة
+                            gold: '#2563EB',       // الأزرق الملكي الأنيق (اللون الرئيسي)
+                            goldLight: '#E0ECFF',  // أزرق سماوي فاتح
+                            olive: '#0284C7',      // أزرق سماوي مشرق للإنجاز
+                            oliveLight: '#E0F2FE', // خلفية الإنجاز الزرقاء
+                            skyTrack: '#93C5FD'    // أزرق فاتح لشريط تقدم المنتجات
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                        serif: ['Amiri', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* ملمس خفيف باللون الأزرق الهادئ */
+        body {
+            background-color: #F2F6FA;
+            background-image: 
+                radial-gradient(rgba(37, 99, 235, 0.06) 1px, transparent 0),
+                radial-gradient(rgba(2, 132, 199, 0.04) 1px, transparent 0);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+        }
+
+        /* تخصيص شريط التمرير ليتناسب مع الهوية الزرقاء */
+        input[type="range"].lareen-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 8px;
+            background: #BFDBFE;
+            border-radius: 999px;
+            outline: none;
+            transition: background 0.4s ease;
+        }
+        input[type="range"].lareen-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #38BDF8;
+            cursor: pointer;
+            border: 3px solid #FFFFFF;
+            box-shadow: 0 3px 10px rgba(37, 99, 235, 0.22);
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.4s ease;
+        }
+        input[type="range"].lareen-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.1);
+        }
+        input[type="range"].lareen-slider.completed::-webkit-slider-thumb {
+            background: #0284C7;
+        }
+
+        /* إيقاع بصري غير متعجل وانتقالات ناعمة */
+        .transition-unhurried {
+            transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+    </style>
+</head>
+<body class="bg-lareen-bg text-lareen-text font-sans antialiased min-h-screen flex flex-col justify-between selection:bg-lareen-gold/20 selection:text-lareen-text">
+
+    <!-- المحتوى الرئيسي بمساحات تنفس مريحة -->
+    <div class="max-w-6xl mx-auto w-full px-5 sm:px-8 lg:px-10 py-10 sm:py-16">
+
+        <!-- رأس الصفحة (Header) -->
+        <header class="bg-lareen-card/95 backdrop-blur-xs border border-lareen-border rounded-[2rem] p-7 sm:p-10 shadow-[0_8px_30px_rgb(43,41,39,0.03)] mb-10 sm:mb-12 transition-unhurried">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+                <!-- العنوان والوصف -->
+                <div class="space-y-2.5">
+                    <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-lareen-goldLight/80 text-lareen-gold text-xs font-bold tracking-wide">
+                        <span class="w-1.5 h-1.5 rounded-full bg-lareen-gold"></span>
+                        <span>مرحلة التأسيس والإطلاق</span>
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl font-bold text-lareen-text tracking-tight leading-relaxed">
+                        لوحة متابعة إنجازات التأسيس — براند لارين (<span class="font-serif text-lareen-gold font-bold text-3xl sm:text-4xl">Lareen</span>)
+                    </h1>
+                    <p class="text-lareen-muted text-sm sm:text-base leading-relaxed">
+                        خطة العمل التنفيذية لمدة شهرين (ديسمبر 2026 – يناير 2027)
+                    </p>
+                </div>
+
+                <!-- عداد الأيام وأزرار الإجراءات -->
+                <div class="flex flex-wrap items-center gap-3.5">
+                    <!-- عداد الأيام -->
+                    <div class="bg-lareen-bg/80 border border-lareen-border rounded-2xl px-4.5 py-3.5 flex items-center gap-3.5">
+                        <div class="w-10 h-10 rounded-xl bg-lareen-goldLight text-lareen-gold flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="text-xs text-lareen-muted font-medium">المتبقي لنهاية يناير 2027</div>
+                            <div id="days-countdown" class="text-base sm:text-lg font-bold text-lareen-text mt-0.5">-- يوماً</div>
+                        </div>
+                    </div>
+
+                    <!-- مؤشر حالة المزامنة السحابية -->
+                    <div id="sync-status-badge" class="bg-lareen-bg/80 border border-lareen-border rounded-2xl px-4 py-3 flex items-center gap-2 text-xs font-semibold text-lareen-muted">
+                        <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                        <span id="sync-text">جاري الاتصال...</span>
+                    </div>
+
+                    <!-- أزرار الإجراءات -->
+                    <div class="flex items-center gap-2.5">
+                        <button onclick="copySummaryToClipboard()" class="bg-lareen-text hover:bg-lareen-gold text-lareen-card text-sm font-semibold px-5 py-3.5 rounded-2xl transition-unhurried flex items-center gap-2.5 shadow-2xs cursor-pointer">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path>
+                            </svg>
+                            <span>تصدير ملخص التقدم</span>
+                        </button>
+                        <button onclick="openResetModal()" title="إعادة ضبط البيانات" class="bg-lareen-bg/80 hover:bg-red-50/80 text-lareen-muted hover:text-red-700 border border-lareen-border hover:border-red-200/80 text-sm font-semibold p-3.5 rounded-2xl transition-unhurried cursor-pointer">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- شريط التقدم الإجمالي (Overall Progress Bar) -->
+            <div class="mt-9 pt-7 border-t border-lareen-border/80">
+                <div class="flex items-center justify-between mb-3">
+                    <div class="flex items-center gap-2.5">
+                        <span class="text-sm font-bold text-lareen-text">نسبة الإنجاز الكلية للتأسيس</span>
+                        <span id="overall-status-text" class="text-xs text-lareen-muted font-medium">(قيد التنفيذ)</span>
+                    </div>
+                    <span id="overall-percentage" class="text-xl font-extrabold text-lareen-gold">0%</span>
+                </div>
+                <div class="w-full h-3 bg-lareen-bg rounded-full overflow-hidden border border-lareen-border/70 p-0.5">
+                    <div id="overall-progress-bar" class="h-full bg-lareen-gold rounded-full transition-unhurried" style="width: 0%"></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- شبكة بطاقات المايلستونز الأربعة بتباعد مريح -->
+        <main class="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-9">
+
+            <!-- المايل ستون 1: تجهيز الموقع بـ 60% من المنتجات -->
+            <section id="card-m1" class="bg-lareen-card/95 border border-lareen-border rounded-[2rem] p-7 sm:p-9 shadow-[0_6px_24px_rgb(43,41,39,0.025)] flex flex-col justify-between transition-unhurried">
+                <div>
+                    <div class="flex items-start justify-between gap-4 mb-5">
+                        <div class="flex items-center gap-3.5">
+                            <div id="icon-m1" class="w-12 h-12 rounded-2xl bg-lareen-goldLight text-lareen-gold flex items-center justify-center font-serif font-bold text-xl shrink-0 transition-unhurried">
+                                ١
+                            </div>
+                            <div>
+                                <span class="text-xs font-bold text-lareen-gold tracking-wide">المعيار البصري</span>
+                                <h2 class="text-lg sm:text-xl font-bold text-lareen-text mt-1">تجهيز الموقع بـ 60% من المنتجات</h2>
+                            </div>
+                        </div>
+                        <span id="badge-m1" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-lareen-bg text-lareen-muted border border-lareen-border shrink-0 transition-unhurried">
+                            0% مكتمل
+                        </span>
+                    </div>
+
+                    <p class="text-sm text-lareen-muted leading-loose mb-5">
+                        إتمام التصوير الفوتوغرافي الاحترافي لـ 60% من إجمالي الموديلات المتوفرة ورفعها بالكامل على الموقع الإلكتروني مع المقاسات والأسعار.
+                    </p>
+
+                    <div class="inline-flex items-center gap-2 text-xs font-semibold text-lareen-text bg-lareen-bg/80 px-3.5 py-2 rounded-xl border border-lareen-border/80 mb-7">
+                        <svg class="w-4 h-4 text-lareen-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <span>الفترة الزمنية: الأسبوع 1 – 3 (ديسمبر)</span>
+                    </div>
+                </div>
+
+                <!-- أداة التتبع: شريط التمرير وأزرار التحكم -->
+                <div class="bg-lareen-bg/75 border border-lareen-border/90 rounded-2xl p-5 sm:p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-bold text-lareen-muted">نسبة المنتجات المرفوعة (الهدف: 60%)</span>
+                        <div class="flex items-baseline gap-1.5">
+                            <span id="m1-current-val" class="text-2xl font-extrabold text-sky-500 transition-unhurried">0%</span>
+                            <span class="text-xs font-bold text-lareen-muted">/ 60%</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3.5 my-4">
+                        <button onclick="adjustM1(-5)" class="w-10 h-10 rounded-xl bg-lareen-card border border-lareen-border hover:border-sky-400 text-lareen-text font-bold text-lg flex items-center justify-center transition-unhurried cursor-pointer shrink-0" title="إنقاص 5%">
+                            -
+                        </button>
+                        <input id="m1-slider" type="range" min="0" max="60" step="1" value="0" oninput="updateM1(this.value)" class="lareen-slider">
+                        <button onclick="adjustM1(5)" class="w-10 h-10 rounded-xl bg-lareen-card border border-lareen-border hover:border-sky-400 text-lareen-text font-bold text-lg flex items-center justify-center transition-unhurried cursor-pointer shrink-0" title="زيادة 5%">
+                            +
+                        </button>
+                    </div>
+
+                    <div class="flex justify-between items-center text-xs text-lareen-muted font-medium mt-3 pt-2 border-t border-lareen-border/50">
+                        <span>0% (البداية)</span>
+                        <button onclick="updateM1(60)" id="m1-complete-btn" class="px-3 py-1 rounded-lg bg-sky-100 text-sky-600 font-bold cursor-pointer transition-unhurried">
+                            تحديد كـ مكتمل (60%)
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- المايل ستون 2: تسجيل الصوتيات السبعة -->
+            <section id="card-m2" class="bg-lareen-card/95 border border-lareen-border rounded-[2rem] p-7 sm:p-9 shadow-[0_6px_24px_rgb(43,41,39,0.025)] flex flex-col justify-between transition-unhurried">
+                <div>
+                    <div class="flex items-start justify-between gap-4 mb-5">
+                        <div class="flex items-center gap-3.5">
+                            <div id="icon-m2" class="w-12 h-12 rounded-2xl bg-lareen-goldLight text-lareen-gold flex items-center justify-center font-serif font-bold text-xl shrink-0 transition-unhurried">
+                                ٢
+                            </div>
+                            <div>
+                                <span class="text-xs font-bold text-lareen-gold tracking-wide">المعيار الصوتي</span>
+                                <h2 class="text-lg sm:text-xl font-bold text-lareen-text mt-1">تسجيل الصوتيات السبعة</h2>
+                            </div>
+                        </div>
+                        <span id="badge-m2" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-lareen-bg text-lareen-muted border border-lareen-border shrink-0 transition-unhurried">
+                            0 / 7 مكتمل
+                        </span>
+                    </div>
+
+                    <p class="text-sm text-lareen-muted leading-loose mb-5">
+                        الانتهاء من تسجيل 7 ملفات صوتية (Voiceovers) نظيفة باللهجة اللبنانية البيضاء للفيديوهات التأسيسية السبعة.
+                    </p>
+
+                    <div class="inline-flex items-center gap-2 text-xs font-semibold text-lareen-text bg-lareen-bg/80 px-3.5 py-2 rounded-xl border border-lareen-border/80 mb-6">
+                        <svg class="w-4 h-4 text-lareen-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <span>الفترة الزمنية: الأسبوع 1 – 3 (ديسمبر)</span>
+                    </div>
+                </div>
+
+                <!-- أداة التتبع: 7 مربعات اختيار مع ملاحظة نصية لكل ملف -->
+                <div id="m2-list" class="space-y-3">
+                    <!-- يتم توليد العناصر عبر JavaScript -->
+                </div>
+            </section>
+
+            <!-- المايل ستون 3: تصوير أرشيف الفيديوهات السبعة -->
+            <section id="card-m3" class="bg-lareen-card/95 border border-lareen-border rounded-[2rem] p-7 sm:p-9 shadow-[0_6px_24px_rgb(43,41,39,0.025)] flex flex-col justify-between transition-unhurried">
+                <div>
+                    <div class="flex items-start justify-between gap-4 mb-5">
+                        <div class="flex items-center gap-3.5">
+                            <div id="icon-m3" class="w-12 h-12 rounded-2xl bg-lareen-goldLight text-lareen-gold flex items-center justify-center font-serif font-bold text-xl shrink-0 transition-unhurried">
+                                ٣
+                            </div>
+                            <div>
+                                <span class="text-xs font-bold text-lareen-gold tracking-wide">المعيار الحركي</span>
+                                <h2 class="text-lg sm:text-xl font-bold text-lareen-text mt-1">تصوير أرشيف الفيديوهات السبعة</h2>
+                            </div>
+                        </div>
+                        <span id="badge-m3" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-lareen-bg text-lareen-muted border border-lareen-border shrink-0 transition-unhurried">
+                            0 / 7 مكتمل
+                        </span>
+                    </div>
+
+                    <p class="text-sm text-lareen-muted leading-loose mb-5">
+                        استلام اللقطات الخام (أسلوب السهل الممتنع) التي تغطي احتياج 7 فيديوهات كاملة، منظمة ومرفوعة في مجلدات جاهزة للمونتاج.
+                    </p>
+
+                    <div class="inline-flex items-center gap-2 text-xs font-semibold text-lareen-text bg-lareen-bg/80 px-3.5 py-2 rounded-xl border border-lareen-border/80 mb-6">
+                        <svg class="w-4 h-4 text-lareen-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <span>الفترة الزمنية: الأسبوع 4 – 6 (نهاية ديسمبر – منتصف يناير)</span>
+                    </div>
+                </div>
+
+                <!-- أداة التتبع: 7 مربعات اختيار -->
+                <div id="m3-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-lareen-bg/65 p-5 rounded-2xl border border-lareen-border/90">
+                    <!-- يتم توليد العناصر عبر JavaScript -->
+                </div>
+            </section>
+
+            <!-- المايل ستون 4: المونتاج والنشر الفعلي -->
+            <section id="card-m4" class="bg-lareen-card/95 border border-lareen-border rounded-[2rem] p-7 sm:p-9 shadow-[0_6px_24px_rgb(43,41,39,0.025)] flex flex-col justify-between transition-unhurried">
+                <div>
+                    <div class="flex items-start justify-between gap-4 mb-5">
+                        <div class="flex items-center gap-3.5">
+                            <div id="icon-m4" class="w-12 h-12 rounded-2xl bg-lareen-goldLight text-lareen-gold flex items-center justify-center font-serif font-bold text-xl shrink-0 transition-unhurried">
+                                ٤
+                            </div>
+                            <div>
+                                <span class="text-xs font-bold text-lareen-gold tracking-wide">معيار الإطلاق</span>
+                                <h2 class="text-lg sm:text-xl font-bold text-lareen-text mt-1">المونتاج والنشر الفعلي</h2>
+                            </div>
+                        </div>
+                        <span id="badge-m4" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-lareen-bg text-lareen-muted border border-lareen-border shrink-0 transition-unhurried">
+                            0 / 7 مكتمل
+                        </span>
+                    </div>
+
+                    <p class="text-sm text-lareen-muted leading-loose mb-5">
+                        إتمام مونتاج الفيديوهات السبعة بدمج الصوت مع اللقطات، ونشرها بالكامل على حسابات لارين (إنستغرام وتيك توك) مع ربطها بالموقع الإلكتروني.
+                    </p>
+
+                    <div class="inline-flex items-center gap-2 text-xs font-semibold text-lareen-text bg-lareen-bg/80 px-3.5 py-2 rounded-xl border border-lareen-border/80 mb-6">
+                        <svg class="w-4 h-4 text-lareen-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <span>الفترة الزمنية: الأسبوع 7 – 8 (نهاية يناير)</span>
+                    </div>
+                </div>
+
+                <!-- أداة التتبع: 7 مربعات اختيار -->
+                <div id="m4-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-lareen-bg/65 p-5 rounded-2xl border border-lareen-border/90">
+                    <!-- يتم توليد العناصر عبر JavaScript -->
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- تذييل الصفحة (Footer) -->
+    <footer class="max-w-6xl mx-auto w-full px-5 sm:px-8 lg:px-10 py-8 text-center text-xs text-lareen-muted border-t border-lareen-border/60">
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5">
+            <span>مزامنة سحابية فورية ومباشرة لجميع أعضاء الفريق</span>
+            <span class="hidden sm:inline opacity-50">•</span>
+            <span class="font-serif text-base text-lareen-gold font-bold">لارين للعبايات الراقية (Lareen)</span>
+        </div>
+    </footer>
+
+    <!-- إشعار منبثق (Toast Notification) -->
+    <div id="toast" class="fixed bottom-7 left-1/2 -translate-x-1/2 translate-y-24 opacity-0 pointer-events-none transition-unhurried z-50">
+        <div class="bg-lareen-text text-lareen-card px-6 py-3.5 rounded-2xl shadow-lg flex items-center gap-3 text-sm font-medium">
+            <svg class="w-5 h-5 text-lareen-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+            <span id="toast-message">تم النسخ بنجاح</span>
+        </div>
+    </div>
+
+    <!-- نافذة تأكيد إعادة الضبط (Custom Modal بدل confirm) -->
+    <div id="reset-modal" class="fixed inset-0 bg-lareen-text/35 backdrop-blur-xs hidden items-center justify-center p-5 z-50">
+        <div class="bg-lareen-card border border-lareen-border rounded-[2rem] max-w-md w-full p-7 sm:p-8 shadow-xl">
+            <div class="w-12 h-12 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center mb-5">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                </svg>
+            </div>
+            <h3 class="text-lg font-bold text-lareen-text mb-2.5">إعادة ضبط لوحة المتابعة؟</h3>
+            <p class="text-sm text-lareen-muted leading-relaxed mb-7">
+                سيؤدي هذا الإجراء إلى تصفير جميع نسب الإنجاز والملاحظات المسجلة وإعادتها إلى حالة البداية (0%). هل أنت متأكد من المتابعة؟
+            </p>
+            <div class="flex items-center justify-end gap-3">
+                <button onclick="closeResetModal()" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-lareen-muted hover:bg-lareen-bg transition-unhurried cursor-pointer">
+                    إلغاء
+                </button>
+                <button onclick="confirmReset()" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-red-600 hover:bg-red-700 text-white transition-unhurried cursor-pointer">
+                    نعم، إعادة الضبط
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- المنطق البرمجي للتطبيق مع المزامنة السحابية الفورية + حفظ احتياطي محلي -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // إعدادات الاتصال السحابي والمحلي
+        const STORAGE_KEY = 'lareen_milestones_2026_2027_v1';
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'lareen-milestones-2026';
+        let firebaseConfig = null;
+        try {
+            if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                firebaseConfig = typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
+            }
+        } catch (e) {
+            firebaseConfig = null;
+        }
+
+        // الحالة الافتراضية للتطبيق
+        const defaultState = {
+            m1_products: 0, // من 0 إلى 60
+            m2_voices: Array.from({ length: 7 }, () => ({ done: false, note: '' })),
+            m3_filming: Array(7).fill(false),
+            m4_publishing: Array(7).fill(false)
+        };
+
+        // تحميل أي بيانات محفوظة محلياً كنسخة ابتدائية فورية
+        function loadLocalFallback() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    return {
+                        m1_products: typeof parsed.m1_products === 'number' ? Math.min(60, Math.max(0, parsed.m1_products)) : 0,
+                        m2_voices: Array.isArray(parsed.m2_voices) && parsed.m2_voices.length === 7 ? parsed.m2_voices : JSON.parse(JSON.stringify(defaultState.m2_voices)),
+                        m3_filming: Array.isArray(parsed.m3_filming) && parsed.m3_filming.length === 7 ? parsed.m3_filming : [...defaultState.m3_filming],
+                        m4_publishing: Array.isArray(parsed.m4_publishing) && parsed.m4_publishing.length === 7 ? parsed.m4_publishing : [...defaultState.m4_publishing]
+                    };
+                }
+            } catch (e) {
+                console.warn('تعذر قراءة التخزين المحلي:', e);
+            }
+            return JSON.parse(JSON.stringify(defaultState));
+        }
+
+        let appState = loadLocalFallback();
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let sharedDocRef = null;
+        let noteSaveTimer = null;
+
+        // تحديث مؤشر حالة المزامنة في الواجهة
+        function updateSyncUI(status, text) {
+            const dot = document.getElementById('sync-dot');
+            const label = document.getElementById('sync-text');
+            if (!dot || !label) return;
+
+            label.textContent = text;
+            dot.className = 'w-2 h-2 rounded-full';
+            if (status === 'connected') {
+                dot.classList.add('bg-lareen-olive');
+            } else if (status === 'saving') {
+                dot.classList.add('bg-lareen-gold', 'animate-ping');
+            } else if (status === 'error') {
+                dot.classList.add('bg-amber-500');
+            } else {
+                dot.classList.add('bg-amber-400', 'animate-pulse');
+            }
+        }
+
+        // تهيئة الاتصال السحابي والمزامنة الفورية
+        async function initCloudSync() {
+            if (!firebaseConfig || !firebaseConfig.apiKey) {
+                updateSyncUI('connected', 'حفظ تلقائي نشط');
+                return;
+            }
+
+            try {
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                currentUser = auth.currentUser;
+                if (!currentUser) return;
+
+                sharedDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'lareen_tracker', 'main_board');
+
+                onSnapshot(sharedDocRef, (snapshot) => {
+                    if (snapshot.exists()) {
+                        const data = snapshot.data();
+                        appState = {
+                            m1_products: typeof data.m1_products === 'number' ? Math.min(60, Math.max(0, data.m1_products)) : 0,
+                            m2_voices: Array.isArray(data.m2_voices) && data.m2_voices.length === 7 ? data.m2_voices : JSON.parse(JSON.stringify(defaultState.m2_voices)),
+                            m3_filming: Array.isArray(data.m3_filming) && data.m3_filming.length === 7 ? data.m3_filming : [...defaultState.m3_filming],
+                            m4_publishing: Array.isArray(data.m4_publishing) && data.m4_publishing.length === 7 ? data.m4_publishing : [...defaultState.m4_publishing]
+                        };
+                        try {
+                            localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+                        } catch (e) {}
+                        renderAll();
+                    } else {
+                        saveState();
+                    }
+                    updateSyncUI('connected', 'متصل • مزامنة فورية');
+                }, (error) => {
+                    console.error('خطأ في المزامنة الفورية:', error);
+                    updateSyncUI('error', 'وضع الحفظ المحلي');
+                });
+            } catch (err) {
+                console.error('فشل تهيئة السحابة:', err);
+                updateSyncUI('error', 'وضع الحفظ المحلي');
+            }
+        }
+
+        // حفظ البيانات محلياً وفي السحابة ومشاركتها مع الفريق فوراً
+        async function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (e) {}
+
+            if (!currentUser || !sharedDocRef) {
+                updateSyncUI('connected', 'تم الحفظ تلقائياً');
+                return;
+            }
+
+            updateSyncUI('saving', 'جاري الحفظ...');
+            try {
+                await setDoc(sharedDocRef, {
+                    ...appState,
+                    updatedAt: Date.now()
+                });
+                updateSyncUI('connected', 'تم الحفظ والمزامنة');
+            } catch (e) {
+                console.error('خطأ في حفظ البيانات السحابية:', e);
+                updateSyncUI('error', 'محفوظ محلياً');
+            }
+        }
+
+        // حساب عداد الأيام المتبقية حتى نهاية يناير 2027 (31 يناير 2027)
+        function updateCountdown() {
+            const countdownEl = document.getElementById('days-countdown');
+            if (!countdownEl) return;
+
+            const targetDate = new Date('2027-01-31T23:59:59');
+            const now = new Date();
+            const diffTime = targetDate - now;
+
+            if (diffTime <= 0) {
+                countdownEl.textContent = 'انتهت الفترة المحددة';
+                countdownEl.classList.add('text-lareen-olive');
+            } else {
+                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                countdownEl.textContent = `${diffDays} يوماً`;
+            }
+        }
+
+        // تحديث المايل ستون الأول (المنتجات 0% - 60%)
+        window.updateM1 = function(val) {
+            const numVal = Math.min(60, Math.max(0, parseInt(val) || 0));
+            appState.m1_products = numVal;
+            renderAll();
+            saveState();
+        };
+
+        window.adjustM1 = function(delta) {
+            window.updateM1(appState.m1_products + delta);
+        };
+
+        // تبديل حالة الصوتية (المايل ستون 2)
+        window.toggleM2 = function(index) {
+            appState.m2_voices[index].done = !appState.m2_voices[index].done;
+            renderAll();
+            saveState();
+        };
+
+        // تحديث ملاحظة الصوتية (المايل ستون 2)
+        window.updateM2Note = function(index, text) {
+            appState.m2_voices[index].note = text;
+            clearTimeout(noteSaveTimer);
+            updateSyncUI('saving', 'جاري كتابة الملاحظة...');
+            noteSaveTimer = setTimeout(() => {
+                saveState();
+            }, 600);
+        };
+
+        // تبديل حالة التصوير (المايل ستون 3)
+        window.toggleM3 = function(index) {
+            appState.m3_filming[index] = !appState.m3_filming[index];
+            renderAll();
+            saveState();
+        };
+
+        // تبديل حالة النشر (المايل ستون 4)
+        window.toggleM4 = function(index) {
+            appState.m4_publishing[index] = !appState.m4_publishing[index];
+            renderAll();
+            saveState();
+        };
+
+        // تحديث المظهر البصري للبطاقة عند الاكتمال بنسبة 100%
+        function applyCardCompletionStyle(cardId, iconId, badgeId, isComplete, badgeText) {
+            const card = document.getElementById(cardId);
+            const icon = document.getElementById(iconId);
+            const badge = document.getElementById(badgeId);
+            if (!card || !icon || !badge) return;
+
+            badge.textContent = badgeText;
+
+            if (isComplete) {
+                card.classList.remove('border-lareen-border');
+                card.classList.add('border-lareen-olive/60', 'ring-1', 'ring-lareen-olive/20');
+                icon.classList.remove('bg-lareen-goldLight', 'text-lareen-gold');
+                icon.classList.add('bg-lareen-olive', 'text-lareen-card');
+                badge.classList.remove('bg-lareen-bg', 'text-lareen-muted', 'border-lareen-border');
+                badge.classList.add('bg-lareen-oliveLight', 'text-lareen-olive', 'border-lareen-olive/30');
+            } else {
+                card.classList.add('border-lareen-border');
+                card.classList.remove('border-lareen-olive/60', 'ring-1', 'ring-lareen-olive/20');
+                icon.classList.add('bg-lareen-goldLight', 'text-lareen-gold');
+                icon.classList.remove('bg-lareen-olive', 'text-lareen-card');
+                badge.classList.add('bg-lareen-bg', 'text-lareen-muted', 'border-lareen-border');
+                badge.classList.remove('bg-lareen-oliveLight', 'text-lareen-olive', 'border-lareen-olive/30');
+            }
+        }
+
+        // رسم وتحديث كافة عناصر الواجهة
+        function renderAll() {
+            const m1Slider = document.getElementById('m1-slider');
+            if (!m1Slider) return;
+
+            // 1. حسابات وتحديث المايل ستون 1
+            const m1Val = appState.m1_products;
+            const m1Progress = (m1Val / 60) * 100;
+            const m1IsComplete = m1Val >= 60;
+
+            m1Slider.value = m1Val;
+            const m1ValEl = document.getElementById('m1-current-val');
+            const m1CompleteBtn = document.getElementById('m1-complete-btn');
+            if (m1ValEl) m1ValEl.textContent = `${m1Val}%`;
+
+            // تلوين مسار شريط التقدم باللون الأزرق الفاتح ديناميكياً
+            m1Slider.style.background = `linear-gradient(to left, #38BDF8 0%, #7DD3FC ${m1Progress}%, #DBEAFE ${m1Progress}%, #DBEAFE 100%)`;
+
+            if (m1ValEl && m1CompleteBtn) {
+                if (m1IsComplete) {
+                    m1ValEl.classList.remove('text-sky-500');
+                    m1ValEl.classList.add('text-lareen-olive');
+                    m1Slider.classList.add('completed');
+                    m1CompleteBtn.textContent = 'مكتمل بنجاح ✓';
+                    m1CompleteBtn.classList.remove('bg-sky-100', 'text-sky-600');
+                    m1CompleteBtn.classList.add('bg-lareen-olive', 'text-lareen-card');
+                } else {
+                    m1ValEl.classList.remove('text-lareen-olive');
+                    m1ValEl.classList.add('text-sky-500');
+                    m1Slider.classList.remove('completed');
+                    m1CompleteBtn.textContent = 'تحديد كـ مكتمل (60%)';
+                    m1CompleteBtn.classList.add('bg-sky-100', 'text-sky-600');
+                    m1CompleteBtn.classList.remove('bg-lareen-olive', 'text-lareen-card');
+                }
+            }
+            applyCardCompletionStyle('card-m1', 'icon-m1', 'badge-m1', m1IsComplete, `${Math.round(m1Progress)}% مكتمل`);
+
+            // 2. حسابات وتحديث المايل ستون 2 (الصوتيات 7)
+            const m2DoneCount = appState.m2_voices.filter(v => v.done).length;
+            const m2Progress = (m2DoneCount / 7) * 100;
+            const m2IsComplete = m2DoneCount === 7;
+            applyCardCompletionStyle('card-m2', 'icon-m2', 'badge-m2', m2IsComplete, `${m2DoneCount} / 7 مكتمل`);
+
+            const activeEl = document.activeElement;
+            const activeNoteIdx = activeEl && activeEl.dataset && activeEl.dataset.noteIdx ? activeEl.dataset.noteIdx : null;
+
+            const m2List = document.getElementById('m2-list');
+            if (m2List) {
+                m2List.innerHTML = appState.m2_voices.map((item, idx) => `
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-2.5 p-3 rounded-2xl border transition-unhurried ${item.done ? 'bg-lareen-oliveLight/65 border-lareen-olive/35' : 'bg-lareen-bg/65 border-lareen-border/80 hover:border-lareen-gold/50'}">
+                        <label class="flex items-center gap-2.5 cursor-pointer select-none shrink-0 min-w-[115px]">
+                            <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleM2(${idx})" class="sr-only peer">
+                            <div class="w-5 h-5 rounded-lg border-2 flex items-center justify-center transition-unhurried ${item.done ? 'bg-lareen-olive border-lareen-olive text-lareen-card' : 'bg-lareen-card border-lareen-border'}">
+                                ${item.done ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>' : ''}
+                            </div>
+                            <span class="text-sm font-bold ${item.done ? 'text-lareen-olive line-through decoration-lareen-olive/40' : 'text-lareen-text'}">
+                                صوتية ${idx + 1}
+                            </span>
+                        </label>
+                        <input type="text" 
+                               data-note-idx="${idx}"
+                               value="${escapeHtml(item.note)}" 
+                               oninput="updateM2Note(${idx}, this.value)"
+                               placeholder="أضف ملاحظة (مثلاً: اسم الموديل أو التعديل)..." 
+                               class="w-full text-xs bg-lareen-card/90 focus:bg-lareen-card border border-lareen-border/80 focus:border-lareen-gold rounded-xl px-3.5 py-2 text-lareen-text placeholder:text-lareen-muted/60 outline-none transition-unhurried">
+                    </div>
+                `).join('');
+
+                if (activeNoteIdx !== null) {
+                    const inputToFocus = m2List.querySelector(`input[data-note-idx="${activeNoteIdx}"]`);
+                    if (inputToFocus) {
+                        inputToFocus.focus();
+                        const len = inputToFocus.value.length;
+                        inputToFocus.setSelectionRange(len, len);
+                    }
+                }
+            }
+
+            // 3. حسابات وتحديث المايل ستون 3 (تصوير 7)
+            const m3DoneCount = appState.m3_filming.filter(Boolean).length;
+            const m3Progress = (m3DoneCount / 7) * 100;
+            const m3IsComplete = m3DoneCount === 7;
+            applyCardCompletionStyle('card-m3', 'icon-m3', 'badge-m3', m3IsComplete, `${m3DoneCount} / 7 مكتمل`);
+
+            const m3List = document.getElementById('m3-list');
+            if (m3List) {
+                m3List.innerHTML = appState.m3_filming.map((done, idx) => `
+                    <label class="flex items-center gap-3 p-3.5 rounded-2xl border cursor-pointer select-none transition-unhurried ${done ? 'bg-lareen-oliveLight/75 border-lareen-olive/40' : 'bg-lareen-card border-lareen-border/90 hover:border-lareen-gold/60'}">
+                        <input type="checkbox" ${done ? 'checked' : ''} onchange="toggleM3(${idx})" class="sr-only">
+                        <div class="w-5 h-5 rounded-lg border-2 flex items-center justify-center shrink-0 transition-unhurried ${done ? 'bg-lareen-olive border-lareen-olive text-lareen-card' : 'bg-lareen-bg border-lareen-border'}">
+                            ${done ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>' : ''}
+                        </div>
+                        <span class="text-sm font-bold ${done ? 'text-lareen-olive' : 'text-lareen-text'}">
+                            تصوير فيديو ${idx + 1}
+                        </span>
+                    </label>
+                `).join('');
+            }
+
+            // 4. حسابات وتحديث المايل ستون 4 (نشر 7)
+            const m4DoneCount = appState.m4_publishing.filter(Boolean).length;
+            const m4Progress = (m4DoneCount / 7) * 100;
+            const m4IsComplete = m4DoneCount === 7;
+            applyCardCompletionStyle('card-m4', 'icon-m4', 'badge-m4', m4IsComplete, `${m4DoneCount} / 7 مكتمل`);
+
+            const m4List = document.getElementById('m4-list');
+            if (m4List) {
+                m4List.innerHTML = appState.m4_publishing.map((done, idx) => `
+                    <label class="flex items-center gap-3 p-3.5 rounded-2xl border cursor-pointer select-none transition-unhurried ${done ? 'bg-lareen-oliveLight/75 border-lareen-olive/40' : 'bg-lareen-card border-lareen-border/90 hover:border-lareen-gold/60'}">
+                        <input type="checkbox" ${done ? 'checked' : ''} onchange="toggleM4(${idx})" class="sr-only">
+                        <div class="w-5 h-5 rounded-lg border-2 flex items-center justify-center shrink-0 transition-unhurried ${done ? 'bg-lareen-olive border-lareen-olive text-lareen-card' : 'bg-lareen-bg border-lareen-border'}">
+                            ${done ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>' : ''}
+                        </div>
+                        <span class="text-sm font-bold ${done ? 'text-lareen-olive' : 'text-lareen-text'}">
+                            نشر فيديو ${idx + 1}
+                        </span>
+                    </label>
+                `).join('');
+            }
+
+            // 5. حساب نسبة التقدم الكلية
+            const overallProgress = Math.round((m1Progress + m2Progress + m3Progress + m4Progress) / 4);
+            const overallPctEl = document.getElementById('overall-percentage');
+            const overallBarEl = document.getElementById('overall-progress-bar');
+            const overallStatusEl = document.getElementById('overall-status-text');
+
+            if (overallPctEl && overallBarEl && overallStatusEl) {
+                overallPctEl.textContent = `${overallProgress}%`;
+                overallBarEl.style.width = `${overallProgress}%`;
+
+                if (overallProgress === 100) {
+                    overallPctEl.classList.replace('text-lareen-gold', 'text-lareen-olive');
+                    overallBarEl.classList.replace('bg-lareen-gold', 'bg-lareen-olive');
+                    overallStatusEl.textContent = '(تم إنجاز خطة التأسيس بالكامل ✨)';
+                } else {
+                    overallPctEl.classList.replace('text-lareen-olive', 'text-lareen-gold');
+                    overallBarEl.classList.replace('bg-lareen-olive', 'bg-lareen-gold');
+                    if (overallProgress === 0) {
+                        overallStatusEl.textContent = '(بانتظار بدء التنفيذ)';
+                    } else if (overallProgress < 50) {
+                        overallStatusEl.textContent = '(قيد العمل والتأسيس)';
+                    } else {
+                        overallStatusEl.textContent = '(تقدم ممتاز نحو الإطلاق)';
+                    }
+                }
+            }
+        }
+
+        // حماية النصوص المدخلة في حقول الملاحظات
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        // تصدير ملخص التقدم ونسخه للحافظة (متوافق مع واتساب)
+        window.copySummaryToClipboard = function() {
+            const m1Val = appState.m1_products;
+            const m1Pct = Math.round((m1Val / 60) * 100);
+            const m2Count = appState.m2_voices.filter(v => v.done).length;
+            const m3Count = appState.m3_filming.filter(Boolean).length;
+            const m4Count = appState.m4_publishing.filter(Boolean).length;
+            const overall = Math.round(((m1Val / 60) * 100 + (m2Count / 7) * 100 + (m3Count / 7) * 100 + (m4Count / 7) * 100) / 4);
+
+            const today = new Date().toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' });
+
+            const voiceNotes = appState.m2_voices
+                .map((v, i) => v.note.trim() ? `   - صوتية ${i + 1}: ${v.note.trim()}` : '')
+                .filter(Boolean)
+                .join('\n');
+
+            const summaryText = 
+`✨ *تقرير متابعة تأسيس براند لارين (Lareen)* ✨
+📅 التاريخ: ${today}
+📊 *نسبة الإنجاز الكلية: ${overall}%*
+
+1️⃣ *تجهيز الموقع (المعيار البصري):*
+   • المنجز: ${m1Val}% من أصل 60% (${m1Pct}% من الهدف)
+
+2️⃣ *تسجيل الصوتيات السبعة (المعيار الصوتي):*
+   • المنجز: ${m2Count} من 7 ملفات صوتية${voiceNotes ? '\n' + voiceNotes : ''}
+
+3️⃣ *تصوير أرشيف الفيديوهات (المعيار الحركي):*
+   • المنجز: ${m3Count} من 7 فيديوهات خام
+
+4️⃣ *المونتاج والنشر الفعلي (معيار الإطلاق):*
+   • المنجز: ${m4Count} من 7 فيديوهات منشورة
+
+— لوحة متابعة لارين (ديسمبر 2026 – يناير 2027)`;
+
+            const textarea = document.createElement('textarea');
+            textarea.value = summaryText;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('تم نسخ ملخص التقدم! جاهز للصق في واتساب');
+            } catch (err) {
+                showToast('تعذر النسخ تلقائياً، يرجى المحاولة مرة أخرى');
+            }
+            document.body.removeChild(textarea);
+        };
+
+        // إظهار الإشعار المنبثق
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toast-message');
+            if (!toast || !msgEl) return;
+            msgEl.textContent = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3200);
+        }
+
+        // إدارة نافذة تأكيد إعادة الضبط
+        window.openResetModal = function() {
+            const modal = document.getElementById('reset-modal');
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        window.closeResetModal = function() {
+            const modal = document.getElementById('reset-modal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        window.confirmReset = function() {
+            appState = JSON.parse(JSON.stringify(defaultState));
+            renderAll();
+            saveState();
+            window.closeResetModal();
+            showToast('تمت إعادة ضبط جميع البيانات ومزامنتها');
+        };
+
+        // تشغيل التهيئة عند جاهزية الصفحة
+        function bootstrapApp() {
+            updateCountdown();
+            renderAll();
+            initCloudSync();
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', bootstrapApp);
+        } else {
+            bootstrapApp();
+        }
+    </script>
+</body>
+</html>
