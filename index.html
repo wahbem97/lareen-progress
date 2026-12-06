@@ -115,7 +115,7 @@
                             </svg>
                         </div>
                         <div>
-                            <div class="text-xs text-lareen-muted font-medium">المتبقي لنهاية يناير 2027</div>
+                            <div class="text-xs text-lareen-muted font-medium">المتبقي على رمضان 1448هـ <span class="opacity-70">(8 فبراير 2027)</span></div>
                             <div id="days-countdown" class="text-base sm:text-lg font-bold text-lareen-text mt-0.5">-- يوماً</div>
                         </div>
                     </div>
@@ -518,23 +518,42 @@
             }
         }
 
-        // حساب عداد الأيام المتبقية حتى نهاية يناير 2027 (31 يناير 2027)
+        // عداد تنازلي للأيام المتبقية حتى أول أيام رمضان 1448هـ
+        // (الاثنين 8 فبراير 2027 حسب تقويم أم القرى — قد يتغير يوماً حسب رؤية الهلال)
+        const RAMADAN_START = new Date(2027, 1, 8); // الأشهر تبدأ من 0 → 1 = فبراير
+
         function updateCountdown() {
             const countdownEl = document.getElementById('days-countdown');
             if (!countdownEl) return;
 
-            const targetDate = new Date('2027-01-31T23:59:59');
+            // نقارن بداية اليوم الحالي ببداية يوم رمضان حتى ينقص الرقم يوماً واحداً كل منتصف ليل
             const now = new Date();
-            const diffTime = targetDate - now;
+            const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+            const diffDays = Math.round((RAMADAN_START - today) / (1000 * 60 * 60 * 24));
 
-            if (diffTime <= 0) {
-                countdownEl.textContent = 'انتهت الفترة المحددة';
+            countdownEl.classList.remove('text-lareen-olive');
+            if (diffDays > 10) {
+                countdownEl.textContent = `${diffDays} يوماً`;
+            } else if (diffDays > 2) {
+                countdownEl.textContent = `${diffDays} أيام`;
+            } else if (diffDays === 2) {
+                countdownEl.textContent = 'يومان';
+            } else if (diffDays === 1) {
+                countdownEl.textContent = 'غداً رمضان 🌙';
+            } else if (diffDays === 0) {
+                countdownEl.textContent = 'رمضان كريم 🌙';
                 countdownEl.classList.add('text-lareen-olive');
             } else {
-                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-                countdownEl.textContent = `${diffDays} يوماً`;
+                countdownEl.textContent = 'بدأ شهر رمضان';
+                countdownEl.classList.add('text-lareen-olive');
             }
         }
+
+        // تحديث العداد تلقائياً كل دقيقة حتى يتناقص دون الحاجة لإعادة تحميل الصفحة
+        setInterval(updateCountdown, 60 * 1000);
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) updateCountdown();
+        });
 
         // تحديث المايل ستون الأول (المنتجات 0% - 60%)
         window.updateM1 = function(val) {
